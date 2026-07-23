@@ -1,0 +1,46 @@
+.button {
+
+    border: none;
+    outline: none;
+    padding-inline: 1.5rem;
+    padding-block: 0.75rem;
+    border-radius: 1rem;
+    cursor: pointer;
+    font-size: 0.95rem;
+    text-decoration: none;
+    display: inline-block;
+
+    transition: all 0.3s ease-in-out;
+
+    &.primary-button {
+        background-color: var(--accent, #e1034d);
+        color: white;
+    }
+
+    &.secondary-button {
+        background-color: transparent;
+        color: var(--text-primary, #e6edf3);
+        border: 1px solid var(--border-color, #2a3348);
+    }
+
+    &.danger-button {
+        background-color: transparent;
+        color: #ff4d4d;
+        border: 1px solid #ff4d4d;
+    }
+
+    &.ghost-button {
+        background-color: transparent;
+        color: var(--text-muted, #7d8590);
+    }
+
+    &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        transform: none;
+    }
+
+    &:active:not(:disabled) {
+        transform: scale(0.9);
+    }
+}
