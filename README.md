@@ -2,6 +2,12 @@
 
 PrepPilot is an AI-powered interview preparation tool. Paste a target job description and upload your resume (or describe yourself), and it generates a personalized interview report: a match score, tailored technical and behavioral questions with model answers, identified skill gaps, and a day-by-day preparation plan.
 
+**Live Demo:** [prep-pilot-prep-ai.vercel.app](https://prep-pilot-prep-ai.vercel.app)
+
+> Note: the backend runs on Render's free tier, which spins down after inactivity. The first
+> request after a period of no traffic may take 30-60 seconds to respond while it wakes up -
+> subsequent requests are fast.
+
 ## Features
 
 - **AI-generated interview reports**: technical questions, behavioral questions, skill gap analysis, and a preparation roadmap, tailored to a specific job description and your resume/profile.
