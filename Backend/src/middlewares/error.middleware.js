@@ -27,11 +27,25 @@ function errorHandler(err, req, res, next) {
         })
     }
 
-    const status = err.statusCode || err.status || 500
+    if (String(err.message || "").includes("User location is not supported")) {
+        return res.status(503).json({
+            message: "The AI service isn't available from this location with the current model. Try changing GEMINI_MODEL in the backend .env."
+        })
+    }
 
-    res.status(status).json({
-        message: status === 500 ? "Something went wrong. Please try again." : err.message
-    })
+    const rawStatus = err.statusCode || err.status
+    const status = Number.isInteger(rawStatus) && rawStatus >= 400 && rawStatus < 600 ? rawStatus : 500
+
+    const debug = process.env.DEBUG_ERRORS === "true"
+
+    let message = err.message
+    if (status === 500) {
+        message = debug
+            ? `Server error: ${err.message}`
+            : "Something went wrong. Please try again."
+    }
+
+    res.status(status).json({ message })
 }
 
 function notFoundHandler(req, res) {
