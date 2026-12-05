@@ -7,7 +7,7 @@ const ai = new GoogleGenAI({
     apiKey: process.env.GOOGLE_GENAI_API_KEY
 })
 
-const AI_MODEL = "gemini-3-flash-preview"
+const AI_MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash"
 
 const interviewReportSchema = z.object({
     matchScore: z.number().describe("A score between 0 and 100 indicating how well the candidate's profile matches the job description"),
