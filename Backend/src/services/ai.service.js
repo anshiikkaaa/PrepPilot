@@ -12,7 +12,7 @@ const ai = new GoogleGenAI({
     apiKey: process.env.GOOGLE_GENAI_API_KEY
 })
 
-const AI_MODEL = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite"
+const AI_MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash"
 
 const interviewReportSchema = z.object({
     matchScore: z.number().describe("A score between 0 and 100 indicating how well the candidate's profile matches the job description"),
@@ -95,7 +95,7 @@ Job Description: ${jobDescription}
         contents: prompt,
         config: {
             responseMimeType: "application/json",
-            responseSchema: zodToJsonSchema(interviewReportSchema),
+            responseJsonSchema: toGeminiSchema(interviewReportSchema),
         }
     })
 
@@ -109,6 +109,9 @@ Job Description: ${jobDescription}
         parseError.statusCode = 502
         throw parseError
     }
+
+    if (Array.isArray(parsed)) parsed = parsed[ 0 ] || {}
+    parsed = parsed.interviewReport || parsed.report || parsed
 
     const preparationPlan = fixKeyValueArray(parsed.preparationPlan, 3).map((p, i) => ({
         day: Number(p.day) || i + 1,
@@ -131,6 +134,7 @@ Job Description: ${jobDescription}
     }
 
     if (result.technicalQuestions.length === 0 && result.behavioralQuestions.length === 0) {
+        console.error("AI returned no questions. Raw response (truncated):", String(response.text).slice(0, 1500))
         const emptyError = new Error("The AI didn't return usable interview content. Please try again.")
         emptyError.statusCode = 502
         throw emptyError
@@ -215,7 +219,7 @@ Job Description: ${jobDescription}
         contents: prompt,
         config: {
             responseMimeType: "application/json",
-            responseSchema: zodToJsonSchema(resumePdfSchema),
+            responseJsonSchema: toGeminiSchema(resumePdfSchema),
         }
     })
 
@@ -300,7 +304,6 @@ function escapeHtml(str = "") {
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
 }
-
 
 async function generateFullReportPdf(report) {
     const html = `
