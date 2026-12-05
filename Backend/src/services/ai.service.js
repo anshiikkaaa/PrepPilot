@@ -1,7 +1,12 @@
 const { GoogleGenAI } = require("@google/genai")
 const { z } = require("zod")
-const { zodToJsonSchema } = require("zod-to-json-schema")
 const puppeteer = require("puppeteer")
+
+function toGeminiSchema(zodSchema) {
+    const jsonSchema = z.toJSONSchema(zodSchema)
+    delete jsonSchema.$schema
+    return jsonSchema
+}
 
 const ai = new GoogleGenAI({
     apiKey: process.env.GOOGLE_GENAI_API_KEY
